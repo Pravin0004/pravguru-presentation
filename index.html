@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PravGuru — Next-Gen Education Management</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet">
+
+    <!-- GSAP 3 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+    <!-- ============================================ -->
+    <!-- THREE.JS CANVAS (3D Particle Galaxy)        -->
+    <!-- ============================================ -->
+    <canvas id="threeCanvas"></canvas>
+
+    <!-- ============================================ -->
+    <!-- FILM GRAIN OVERLAY                          -->
+    <!-- ============================================ -->
+    <div class="grain-overlay"></div>
+
+    <!-- ============================================ -->
+    <!-- CUSTOM CURSOR                               -->
+    <!-- ============================================ -->
+    <div class="cursor-trail" id="cursorTrail">
+        <div class="cursor-dot"></div>
+        <div class="cursor-dot"></div>
+        <div class="cursor-dot"></div>
+        <div class="cursor-dot"></div>
+        <div class="cursor-dot"></div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- CLICK RIPPLE CONTAINER                      -->
+    <!-- ============================================ -->
+    <div id="rippleContainer"></div>
+
+    <!-- ============================================ -->
+    <!-- INTRO OVERLAY                               -->
+    <!-- ============================================ -->
+    <div class="intro-overlay" id="introOverlay">
+        <div class="intro-logo-wrap">
+            <img src="images/logo.png" alt="PravGuru" class="intro-logo">
+            <div class="intro-logo-glow"></div>
+        </div>
+        <div class="intro-bar">
+            <div class="intro-bar-fill" id="introBarFill"></div>
+        </div>
+        <p class="intro-text">Loading Experience</p>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- MAIN PRESENTATION                           -->
+    <!-- ============================================ -->
+    <div class="presentation-wrapper" id="presentationWrapper">
+        <div class="slide-canvas" id="slideCanvas">
+            <div class="slide-inner" id="slideInner">
+
+                <!-- ========================================== -->
+                <!-- SLIDE 1: HERO                              -->
+                <!-- ========================================== -->
+                <section class="slide slide-hero" data-slide="1" data-transition="particle-dissolve">
+                    <div class="slide-bg">
+                        <div class="gradient-mesh mesh-hero-1"></div>
+                        <div class="gradient-mesh mesh-hero-2"></div>
+                    </div>
+                    <div class="slide-content hero-content">
+                        <div class="hero-logo-wrap" data-parallax="0.05">
+                            <img src="images/logo.png" alt="PravGuru" class="hero-logo">
+                            <div class="hero-logo-glow"></div>
+                        </div>
+                        <h1 class="display-xl gradient-text hero-title">PravGuru</h1>
+                        <p class="hero-tagline">Next-Gen Education Management</p>
+                        <p class="body-lg hero-subtitle">One platform. Every role. Zero chaos.</p>
+                        <button class="hero-cta" id="heroCta">
+                            <span>Explore the Vision</span>
+                            <div class="cta-shimmer"></div>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- SLIDE 2: THE PROBLEM                       -->
+                <!-- ========================================== -->
+                <section class="slide slide-problem" data-slide="2" data-transition="glitch-slash">
+                    <div class="slide-bg">
+                        <div class="gradient-mesh mesh-problem"></div>
+                    </div>
+                    <div class="slide-content problem-content">
+                        <div class="problem-grid">
+                            <div class="problem-visual">
+                                <div class="chaos-card" data-chaos="1" style="--rot:-12deg;--x:10%;--y:5%;">
+                                    <span class="icon">📋</span><span>Attendance Registers</span>
+                                </div>
+                                <div class="chaos-card" data-chaos="2" style="--rot:8deg;--x:55%;--y:2%;">
+                                    <span class="icon">📊</span><span>Grade Sheets</span>
+                                </div>
+                                <div class="chaos-card" data-chaos="3" style="--rot:-5deg;--x:30%;--y:35%;">
+                                    <span class="icon">📁</span><span>File Cabinets</span>
+                                </div>
+                                <div class="chaos-card" data-chaos="4" style="--rot:15deg;--x:65%;--y:30%;">
+                                    <span class="icon">📞</span><span>Phone Calls</span>
+                                </div>
+                                <div class="chaos-card" data-chaos="5" style="--rot:-20deg;--x:5%;--y:55%;">
+                                    <span class="icon">📧</span><span>Email Chains</span>
+                                </div>
+                                <div class="chaos-card" data-chaos="6" style="--rot:10deg;--x:45%;--y:60%;">
+                                    <span class="icon">🧾</span><span>Fee Receipts</span>
+                                </div>
+                                <div class="chaos-card" data-chaos="7" style="--rot:-8deg;--x:75%;--y:55%;">
+                                    <span class="icon">📝</span><span>Leave Forms</span>
+                                </div>
+                            </div>
+                            <div class="problem-text">
+                                <h2 class="display-lg">Education runs on <span class="gradient-text-amber">broken systems</span></h2>
+                                <div class="problem-items">
+                                    <div class="problem-item" data-animate="stagger">
+                                        <div class="problem-bullet"></div>
+                                        <div>
+                                            <h3 class="problem-item-title">Paper-Heavy Processes</h3>
+                                            <p class="body-md">Registers, forms, receipts — everything manual, everything slow.</p>
+                                        </div>
+                                    </div>
+                                    <div class="problem-item" data-animate="stagger">
+                                        <div class="problem-bullet"></div>
+                                        <div>
+                                            <h3 class="problem-item-title">Zero Visibility</h3>
+                                            <p class="body-md">Admin has no real-time view. Teachers duplicate work. Students stay confused.</p>
+                                        </div>
+                                    </div>
+                                    <div class="problem-item" data-animate="stagger">
+                                        <div class="problem-bullet"></div>
+                                        <div>
+                                            <h3 class="problem-item-title">Disconnected Roles</h3>
+                                            <p class="body-md">Admin, teachers, and students use different tools — nothing talks to each other.</p>
+                                        </div>
+                                    </div>
+                                    <div class="problem-item" data-animate="stagger">
+                                        <div class="problem-bullet"></div>
+                                        <div>
+                                            <h3 class="problem-item-title">Scalability Nightmare</h3>
+                                            <p class="body-md">Adding one more department means doubling the paperwork.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- SLIDE 3: PAIN BY NUMBERS                   -->
+                <!-- ========================================== -->
+                <section class="slide slide-pain" data-slide="3" data-transition="color-wipe">
+                    <div class="slide-bg">
+                        <div class="gradient-mesh mesh-problem"></div>
+                    </div>
+                    <div class="slide-content pain-content">
+                        <h2 class="display-lg">The Cost of <span class="gradient-text-amber">Inefficiency</span></h2>
+                        <p class="body-lg pain-subtitle">What colleges lose every single day to outdated processes.</p>
+                        <div class="pain-stats-grid">
+                            <div class="pain-stat-card" data-animate="stagger">
+                                <div class="pain-stat-number" data-count="500" data-suffix="+">0</div>
+                                <div class="pain-stat-unit">hours/year</div>
+                                <div class="pain-stat-label">Wasted on manual attendance per college</div>
+                                <div class="pain-stat-bar"><div class="pain-stat-bar-fill" data-fill="90"></div></div>
+                            </div>
+                            <div class="pain-stat-card" data-animate="stagger">
+                                <div class="pain-stat-number" data-count="72" data-suffix="%">0</div>
+                                <div class="pain-stat-unit">of colleges</div>
+                                <div class="pain-stat-label">Still rely on paper-based record keeping</div>
+                                <div class="pain-stat-bar"><div class="pain-stat-bar-fill" data-fill="72"></div></div>
+                            </div>
+                            <div class="pain-stat-card" data-animate="stagger">
+                                <div class="pain-stat-number" data-count="3" data-suffix="">0</div>
+                                <div class="pain-stat-unit">days avg</div>
+                                <div class="pain-stat-label">To process a single leave application manually</div>
+                                <div class="pain-stat-bar"><div class="pain-stat-bar-fill" data-fill="60"></div></div>
+                            </div>
+                            <div class="pain-stat-card" data-animate="stagger">
+                                <div class="pain-stat-number" data-count="40" data-suffix="%">0</div>
+                                <div class="pain-stat-unit">of errors</div>
+                                <div class="pain-stat-label">In manual attendance and grade records</div>
+                                <div class="pain-stat-bar"><div class="pain-stat-bar-fill" data-fill="40"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- SLIDE 4: THE VISION                        -->
+                <!-- ========================================== -->
+                <section class="slide slide-vision" data-slide="4" data-transition="zoom-burst">
+                    <div class="slide-bg">
+                        <div class="gradient-mesh mesh-vision-1"></div>
+                        <div class="gradient-mesh mesh-vision-2"></div>
+                    </div>
+                    <div class="slide-content vision-content">
+                        <h2 class="display-lg">The Vision</h2>
+                        <div class="vision-quote" id="visionQuote">
+                            <div class="vision-quote-glow"></div>
+                            <div class="vision-quote-inner">
+                                <p class="display-md" id="visionQuoteText">One college's complete operation — from admissions to fees, attendance to results — one unified platform, three tailored experiences, zero infrastructure cost.</p>
+                            </div>
+                        </div>
+                        <div class="vision-pillars">
+                            <div class="pillar" data-animate="stagger" data-glow="cyan">
+                                <span class="pillar-icon">👨‍💼</span>
+                                <h3 class="pillar-title">Admin</h3>
+                                <p class="pillar-desc">Full control. Teachers, students, fees, timetable, reports — one dashboard.</p>
+                            </div>
+                            <div class="pillar" data-animate="stagger" data-glow="lavender">
+                                <span class="pillar-icon">👨‍🏫</span>
+                                <h3 class="pillar-title">Teacher</h3>
+                                <p class="pillar-desc">Mobile-first web interface. Attendance, marks, schedule, applications — on the go.</p>
+                            </div>
+                            <div class="pillar" data-animate="stagger" data-glow="mint">
+                                <span class="pillar-icon">🎓</span>
+                                <h3 class="pillar-title">Student</h3>
+                                <p class="pillar-desc">Everything in one place. Classes, results, fees, announcements.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- SLIDE 5: WHO IT'S FOR                      -->
+                <!-- ========================================== -->
+                <section class="slide slide-roles" data-slide="5" data-transition="liquid-wipe">
+                    <div class="slide-bg">
+                        <div class="gradient-mesh mesh-hero-1"></div>
+                        <div class="gradient-mesh mesh-hero-2"></div>
+                    </div>
+                    <div class="slide-content roles-content">
+                        <h2 class="display-lg">One Platform. <span class="gradient-text-cyan">Three Experiences.</span></h2>
+                        <p class="body-lg roles-subtitle">Each role gets exactly what they need — nothing more, nothing less.</p>
+                        <div class="roles-grid">
+                            <div class="role-card" data-animate="stagger" data-glow="cyan">
+                                <div class="role-card-header">
+                                    <div class="role-icon-wrap cyan"><span>👨‍💼</span></div>
+                                    <h3 class="role-card-title">Admin</h3>
+                                    <span class="role-card-badge">Desktop Web</span>
+                                </div>
+                                <ul class="role-feature-list">
+                                    <li>Dashboard with real-time college stats</li>
+                                    <li>Full teacher CRUD — 40+ profile fields</li>
+                                    <li>Student management & filtering</li>
+                                    <li>Class Ascribe — semester-wise assignment</li>
+                                    <li>Inbox — messages, announcements, applications</li>
+                                    <li>Fee tracking & timetable generation</li>
+                                </ul>
+                                <div class="role-card-glow"></div>
+                            </div>
+                            <div class="role-card" data-animate="stagger" data-glow="lavender">
+                                <div class="role-card-header">
+                                    <div class="role-icon-wrap lavender"><span>👨‍🏫</span></div>
+                                    <h3 class="role-card-title">Teacher</h3>
+                                    <span class="role-card-badge">Mobile Web</span>
+                                </div>
+                                <ul class="role-feature-list">
+                                    <li>Today's schedule & quick stats</li>
+                                    <li>Mark attendance — present, absent, late</li>
+                                    <li>Marks entry — IA, mid-sem, practical</li>
+                                    <li>10 application types — leave to budget</li>
+                                    <li>Class-wise student performance</li>
+                                    <li>Messages & announcements</li>
+                                </ul>
+                                <div class="role-card-glow"></div>
+                            </div>
+                            <div class="role-card" data-animate="stagger" data-glow="mint">
+                                <div class="role-card-header">
+                                    <div class="role-icon-wrap mint"><span>🎓</span></div>
+                                    <h3 class="role-card-title">Student</h3>
+                                    <span class="role-card-badge">Mobile Web</span>
+                                </div>
+                                <ul class="role-feature-list">
+                                    <li>Today's classes & next exam</li>
+                                    <li>Subject-wise attendance percentage</li>
+                                    <li>Internal marks & results</li>
+                                    <li>Fee status & payment history</li>
+                                    <li>Leave application & tracking</li>
+                                    <li>College notices & announcements</li>
+                                </ul>
+                                <div class="role-card-glow"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- SLIDE 6: ARCHITECTURE                      -->
+                <!-- ========================================== -->
+                <section class="slide slide-architecture" data-slide="6" data-transition="3d-cube">
+                    <div class="slide-bg">
+                        <div class="circuit-bg"></div>
+                    </div>
+                    <div class="slide-content arch-content">
+                        <div class="neural-hub" id="neuralHub">
+                            <!-- Center Hub -->
+                            <div class="hub-center" id="hubCenter">
+                                <div class="hub-core" id="hubCore"><span>⚡</span></div>
+                                <div class="hub-ring ring-1"></div>
+                                <div class="hub-ring ring-2"></div>
+                                <div class="hub-ring ring-3"></div>
+                                <div class="hub-label">Supabase</div>
+                            </div>
+                            <!-- Orbit Paths -->
+                            <div class="orbit-path path-1"></div>
+                            <div class="orbit-path path-2"></div>
+                            <div class="orbit-path path-3"></div>
+                            <!-- Orbit: Admin -->
+                            <div class="orbit-node-wrap wrap-1" data-orbit="admin">
+                                <div class="orbit-node admin" data-detail="admin">
+                                    <span class="node-icon">👨‍💼</span>
+                                    <span class="node-label">Admin</span>
+                                    <span class="node-sub">Desktop Web</span>
+                                </div>
+                            </div>
+                            <!-- Orbit: Teacher -->
+                            <div class="orbit-node-wrap wrap-2" data-orbit="teacher">
+                                <div class="orbit-node teacher" data-detail="teacher">
+                                    <span class="node-icon">👨‍🏫</span>
+                                    <span class="node-label">Teacher</span>
+                                    <span class="node-sub">Mobile Web</span>
+                                </div>
+                            </div>
+                            <!-- Orbit: Student -->
+                            <div class="orbit-node-wrap wrap-3" data-orbit="student">
+                                <div class="orbit-node student" data-detail="student">
+                                    <span class="node-icon">🎓</span>
+                                    <span class="node-label">Student</span>
+                                    <span class="node-sub">Mobile Web</span>
+                                </div>
+                            </div>
+                            <!-- Data Packets -->
+                            <div class="data-packet" data-packet="1"></div>
+                            <div class="data-packet" data-packet="2"></div>
+                            <div class="data-packet" data-packet="3"></div>
+                        </div>
+                        <!-- Title -->
+                        <div class="arch-title-block">
+                            <h2 class="display-lg">System Architecture</h2>
+                            <p class="body-lg">One platform. Three role-based views. One real-time backend.</p>
+                        </div>
+                        <!-- Detail Panels -->
+                        <div class="arch-detail-panel" id="detailAdmin">
+                            <h3 class="gradient-text-cyan">Admin — Desktop Web</h3>
+                            <p>Complete college management from a desktop browser. Teachers, students, fees, timetable, attendance reports, inbox — everything.</p>
+                            <div class="arch-detail-tags">
+                                <span class="arch-tag">Next.js</span>
+                                <span class="arch-tag">React</span>
+                                <span class="arch-tag">Tailwind</span>
+                                <span class="arch-tag">Supabase</span>
+                            </div>
+                        </div>
+                        <div class="arch-detail-panel" id="detailTeacher">
+                            <h3 class="gradient-text-lavender">Teacher — Mobile Web</h3>
+                            <p>Mobile-first responsive interface for daily teaching tasks. Attendance, marks entry, schedule, leave applications — fast and intuitive.</p>
+                            <div class="arch-detail-tags">
+                                <span class="arch-tag">Responsive</span>
+                                <span class="arch-tag">Tailwind</span>
+                                <span class="arch-tag">Supabase</span>
+                            </div>
+                        </div>
+                        <div class="arch-detail-panel" id="detailStudent">
+                            <h3 class="gradient-text-mint">Student — Mobile Web</h3>
+                            <p>Everything a student needs. Classes, attendance, marks, fees, announcements — optimized for mobile screens.</p>
+                            <div class="arch-detail-tags">
+                                <span class="arch-tag">Responsive</span>
+                                <span class="arch-tag">Tailwind</span>
+                                <span class="arch-tag">Supabase</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PART 2 CONTINUES BELOW -->
+
+                                <!-- ========================================== -->
+                 <!-- ========================================== -->
+                <!-- SLIDE 7: ADMIN POWER (INTERACTIVE TABS)    -->
+                <!-- ========================================== -->
+                <section class="slide slide-admin-showcase" data-slide="7" data-transition="curtain-pull">
+                    <div class="slide-bg">
+                        <div class="gradient-mesh mesh-admin"></div>
+                    </div>
+                    <div class="slide-content admin-showcase-content">
+                        <div class="admin-showcase-text">
+                            <span class="section-badge">Admin Panel</span>
+                            <h2 class="display-lg">Admin <span class="gradient-text-cyan">Power</span></h2>
+                            <p class="body-lg">Complete college management from one desktop dashboard. Click to explore each module.</p>
+                            <div class="admin-tab-buttons" id="adminTabs">
+                                <button class="tab-btn active" data-target="admin-teachers">Teachers</button>
+                                <button class="tab-btn" data-target="admin-class-ascribe">Class Ascribe</button>
+                                <button class="tab-btn" data-target="admin-inbox-messages">Messages</button>
+                                <button class="tab-btn" data-target="admin-inbox-announcements">Announcements</button>
+                                <button class="tab-btn" data-target="admin-inbox-applications">Applications</button>
+                                <button class="tab-btn tab-dev" data-target="admin-students">Students</button>
+                                <button class="tab-btn tab-dev" data-target="admin-fees">Fees</button>
+                                <button class="tab-btn tab-dev" data-target="admin-attendance">Attendance</button>
+                                <button class="tab-btn tab-dev" data-target="admin-exam-tt">Exam Timetable</button>
+                                <button class="tab-btn tab-dev" data-target="admin-class-tt">Class Timetable</button>
+                            </div>
+                            <div class="admin-tab-descriptions">
+                                <p class="tab-desc active" data-for="admin-teachers">Full CRUD with 40+ profile fields. Search, filter by designation, gender, employee type. Active/inactive tracking.</p>
+                                <p class="tab-desc" data-for="admin-class-ascribe">Semester-wise teacher assignment. Select semester 1-8, manage subject slots, assign teachers with drawer UI.</p>
+                                <p class="tab-desc" data-for="admin-inbox-messages">Real-time conversation threads with teachers and departments. Full messaging interface.</p>
+                                <p class="tab-desc" data-for="admin-inbox-announcements">Broadcast notices with urgency tags to the entire college or specific departments.</p>
+                                <p class="tab-desc" data-for="admin-inbox-applications">Leave, event, budget requests with approval workflow and status tracking.</p>
+                                <p class="tab-desc" data-for="admin-students">Complete student directory with search, filters, and detailed profiles. Track enrollment, attendance, and performance.</p>
+                                <p class="tab-desc" data-for="admin-fees">Fee structure management, payment tracking, receipt generation, and overdue alerts — all in one view.</p>
+                                <p class="tab-desc" data-for="admin-attendance">College-wide attendance overview. Class-wise, subject-wise, and date-wise attendance reports.</p>
+                                <p class="tab-desc" data-for="admin-exam-tt">Auto-generate conflict-free exam schedules. Room allocation, invigilator assignment, and student notifications.</p>
+                                <p class="tab-desc" data-for="admin-class-tt">Automated class timetable generation with teacher availability, room constraints, and conflict resolution.</p>
+                            </div>
+                        </div>
+                        <div class="admin-showcase-frame">
+                            <div class="screenshot-frame admin-browser-frame" data-tilt>
+                                <div class="frame-chrome">
+                                    <div class="frame-dot red"></div>
+                                    <div class="frame-dot yellow"></div>
+                                    <div class="frame-dot green"></div>
+                                    <span class="frame-url" id="adminFrameUrl">pravguru.app/admin/teachers</span>
+                                </div>
+                                <div class="frame-body admin-frame-body">
+                                    <!-- REAL SCREENSHOTS -->
+                                    <img src="images/admin-teachers.png" alt="Admin Teachers" class="admin-screenshot active" data-id="admin-teachers">
+                                    <img src="images/admin-class-ascribe.png" alt="Class Ascribe" class="admin-screenshot" data-id="admin-class-ascribe">
+                                    <img src="images/admin-inbox-messages.png" alt="Messages" class="admin-screenshot" data-id="admin-inbox-messages">
+                                    <img src="images/admin-inbox-announcements.png" alt="Announcements" class="admin-screenshot" data-id="admin-inbox-announcements">
+                                    <img src="images/admin-inbox-applications.png" alt="Applications" class="admin-screenshot" data-id="admin-inbox-applications">
+
+                                    <!-- MOCKUP: STUDENTS -->
+                                    <div class="admin-mockup" data-id="admin-students">
+                                        <div class="mockup-header">
+                                            <span class="mockup-icon">👥</span>
+                                            <h3>Student Management</h3>
+                                        </div>
+                                        <div class="mockup-stats-row">
+                                            <div class="mockup-stat-card cyan">
+                                                <span class="mockup-stat-num">524</span>
+                                                <span class="mockup-stat-label">Total Students</span>
+                                            </div>
+                                            <div class="mockup-stat-card mint">
+                                                <span class="mockup-stat-num">498</span>
+                                                <span class="mockup-stat-label">Active</span>
+                                            </div>
+                                            <div class="mockup-stat-card amber">
+                                                <span class="mockup-stat-num">26</span>
+                                                <span class="mockup-stat-label">Inactive</span>
+                                            </div>
+                                        </div>
+                                        <div class="mockup-search-bar">
+                                            <span>🔍</span>
+                                            <span>Search by name, roll number, department...</span>
+                                        </div>
+                                        <div class="mockup-table">
+                                            <div class="mockup-table-header">
+                                                <span>Name</span><span>Roll No</span><span>Dept</span><span>Year</span><span>Status</span>
+                                            </div>
+                                            <div class="mockup-table-row">
+                                                <span>Rahul Kumar</span><span>CS-2024-001</span><span>CSE</span><span>2nd</span><span class="mockup-badge-active">Active</span>
+                                            </div>
+                                            <div class="mockup-table-row">
+                                                <span>Priya Sharma</span><span>CS-2024-002</span><span>CSE</span><span>2nd</span><span class="mockup-badge-active">Active</span>
+                                            </div>
+                                            <div class="mockup-table-row">
+                                                <span>Amit Rajput</span><span>EC-2024-015</span><span>ECE</span><span>1st</span><span class="mockup-badge-inactive">Inactive</span>
+                                            </div>
+                                        </div>
+                                        <div class="mockup-dev-badge">⚠ Under Development</div>
+                                    </div>
+
+                                    <!-- MOCKUP: FEES -->
+                                    <div class="admin-mockup" data-id="admin-fees">
+                                        <div class="mockup-header">
+                                            <span class="mockup-icon">💰</span>
+                                            <h3>Fee Management</h3>
+                                        </div>
+                                        <div class="mockup-stats-row">
+                                            <div class="mockup-stat-card cyan">
+                                                <span class="mockup-stat-num">₹12.5L</span>
+                                                <span class="mockup-stat-label">Total Collected</span>
+                                            </div>
+                                            <div class="mockup-stat-card amber">
+                                                <span class="mockup-stat-num">₹3.2L</span>
+                                                <span class="mockup-stat-label">Pending</span>
+                                            </div>
+                                            <div class="mockup-stat-card mint">
+                                                <span class="mockup-stat-num">89%</span>
+                                                <span class="mockup-stat-label">Collection Rate</span>
+                                            </div>
+                                        </div>
+                                        <div class="mockup-table">
+                                            <div class="mockup-table-header">
+                                                <span>Student</span><span>Amount</span><span>Paid</span><span>Due Date</span><span>Status</span>
+                                            </div>
+                                            <div class="mockup-table-row">
+                                                <span>Rahul Kumar</span><span>₹45,000</span><span>₹45,000</span><span>15 Jun</span><span class="mockup-badge-active">Paid</span>
+                                            </div>
+                                            <div class="mockup-table-row">
+                                                <span>Priya Sharma</span><span>₹45,000</span><span>₹22,500</span><span>15 Jun</span><span class="mockup-badge-warn">Partial</span>
+                                            </div>
+                                            <div class="mockup-table-row">
+                                                <span>Amit Rajput</span><span>₹45,000</span><span>₹0</span><span>15 Jun</span><span class="mockup-badge-inactive">Overdue</span>
+                                            </div>
+                                        </div>
+                                        <div class="mockup-dev-badge">⚠ Under Development</div>
+                                    </div>
+
+                                    <!-- MOCKUP: ATTENDANCE -->
+                                    <div class="admin-mockup" data-id="admin-attendance">
+                                        <div class="mockup-header">
+                                            <span class="mockup-icon">📋</span>
+                                            <h3>Attendance Overview</h3>
+                                        </div>
+                                        <div class="mockup-stats-row">
+                                            <div class="mockup-stat-card cyan">
+                                                <span class="mockup-stat-num">87%</span>
+                                                <span class="mockup-stat-label">College Average</span>
+                                            </div>
+                                            <div class="mockup-stat-card mint">
+                                                <span class="mockup-stat-num">92%</span>
+                                                <span class="mockup-stat-label">Best Class</span>
+                                            </div>
+                                            <div class="mockup-stat-card amber">
+                                                <span class="mockup-stat-num">71%</span>
+                                                <span class="mockup-stat-label">Needs Attention</span>
+                                            </div>
+                                        </div>
+                                        <div class="mockup-table">
+                                            <div class="mockup-table-header">
+                                                <span>Class</span><span>Subject</span><span>Present</span><span>Absent</span><span>%</span>
+                                            </div>
+                                            <div class="mockup-table-row">
+                                                <span>CSE 2A</span><span>Data Structures</span><span>38</span><span>4</span><span class="mockup-badge-active">90%</span>
+                                            </div>
+                                            <div class="mockup-table-row">
+                                                <span>ECE 1B</span><span>Basic Electronics</span><span>28</span><span>12</span><span class="mockup-badge-warn">70%</span>
+                                            </div>
+                                            <div class="mockup-table-row">
+                                                <span>CSE 3A</span><span>DBMS</span><span>35</span><span>5</span><span class="mockup-badge-active">88%</span>
+                                            </div>
+                                        </div>
+                                        <div class="mockup-dev-badge">⚠ Under Development</div>
+                                    </div>
+
+                                    <!-- MOCKUP: EXAM TIMETABLE -->
+                                    <div class="admin-mockup" data-id="admin-exam-tt">
+                                        <div class="mockup-header">
+                                            <span class="mockup-icon">📅</span>
+                                            <h3>Exam Timetable Generator</h3>
+                                        </div>
+                                        <div class="mockup-calendar">
+                                            <div class="mockup-cal-header">
+                                                <span>December 2025 — End Semester Exams</span>
+                                            </div>
+                                            <div class="mockup-cal-grid">
+                                                <div class="mockup-cal-day">
+                                                    <span class="mockup-cal-date">Mon 8</span>
+                                                    <span class="mockup-cal-subject">Data Structures</span>
+                                                    <span class="mockup-cal-info">CSE 2A/2B · Hall A</span>
+                                                </div>
+                                                <div class="mockup-cal-day">
+                                                    <span class="mockup-cal-date">Tue 9</span>
+                                                    <span class="mockup-cal-subject">DBMS</span>
+                                                    <span class="mockup-cal-info">CSE 3A/3B · Hall B</span>
+                                                </div>
+                                                <div class="mockup-cal-day">
+                                                    <span class="mockup-cal-date">Wed 10</span>
+                                                    <span class="mockup-cal-subject">Mathematics III</span>
+                                                    <span class="mockup-cal-info">All 2nd Year · Hall A+B</span>
+                                                </div>
+                                                <div class="mockup-cal-day">
+                                                    <span class="mockup-cal-date">Thu 11</span>
+                                                    <span class="mockup-cal-subject">Operating Systems</span>
+                                                    <span class="mockup-cal-info">CSE 4A/4B · Hall C</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mockup-dev-badge">⚠ Under Development — Phase 4</div>
+                                    </div>
+
+                                    <!-- MOCKUP: CLASS TIMETABLE -->
+                                    <div class="admin-mockup" data-id="admin-class-tt">
+                                        <div class="mockup-header">
+                                            <span class="mockup-icon">🗓️</span>
+                                            <h3>Class Timetable Generator</h3>
+                                        </div>
+                                        <div class="mockup-timetable">
+                                            <div class="mockup-tt-header">
+                                                <span></span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span>
+                                            </div>
+                                            <div class="mockup-tt-row">
+                                                <span class="mockup-tt-time">9:00</span>
+                                                <span class="mockup-tt-slot cyan">DS</span>
+                                                <span class="mockup-tt-slot lavender">DBMS</span>
+                                                <span class="mockup-tt-slot cyan">DS</span>
+                                                <span class="mockup-tt-slot mint">OS</span>
+                                                <span class="mockup-tt-slot lavender">DBMS</span>
+                                            </div>
+                                            <div class="mockup-tt-row">
+                                                <span class="mockup-tt-time">10:00</span>
+                                                <span class="mockup-tt-slot mint">OS</span>
+                                                <span class="mockup-tt-slot cyan">Math</span>
+                                                <span class="mockup-tt-slot mint">OS</span>
+                                                <span class="mockup-tt-slot cyan">DS</span>
+                                                <span class="mockup-tt-slot cyan">Math</span>
+                                            </div>
+                                            <div class="mockup-tt-row">
+                                                <span class="mockup-tt-time">11:30</span>
+                                                <span class="mockup-tt-slot lavender">DBMS Lab</span>
+                                                <span class="mockup-tt-slot">—</span>
+                                                <span class="mockup-tt-slot cyan">DS Lab</span>
+                                                <span class="mockup-tt-slot">—</span>
+                                                <span class="mockup-tt-slot amber">Seminar</span>
+                                            </div>
+                                            <div class="mockup-tt-row">
+                                                <span class="mockup-tt-time">2:00</span>
+                                                <span class="mockup-tt-slot">—</span>
+                                                <span class="mockup-tt-slot mint">OS Lab</span>
+                                                <span class="mockup-tt-slot">—</span>
+                                                <span class="mockup-tt-slot lavender">DBMS</span>
+                                                <span class="mockup-tt-slot">—</span>
+                                            </div>
+                                        </div>
+                                        <div class="mockup-dev-badge">⚠ Under Development — Phase 4</div>
+                                    </div>
+                                </div>
+                                <div class="frame-reflection"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- ========================================== -->
+                <!-- SLIDE 8: TEACHER EXPERIENCE (INTERACTIVE)  -->
+                <!-- ========================================== -->
+                                <!-- ========================================== -->
+                <!-- SLIDE 8: TEACHER EXPERIENCE (INTERACTIVE)  -->
+                <!-- ========================================== -->
+                <section class="slide slide-teacher-showcase" data-slide="8" data-transition="parallax-depth">
+                    <div class="slide-bg">
+                        <div class="gradient-mesh mesh-teacher"></div>
+                    </div>
+                    <div class="slide-content teacher-showcase-content">
+                        <div class="teacher-showcase-phone">
+                            <div class="phone-mockup teacher-phone-frame" data-tilt>
+                                <div class="phone-notch"></div>
+                                <div class="phone-screen teacher-phone-screen">
+                                    <img src="images/teacher-dashboard.png" alt="Dashboard" class="teacher-screenshot active" data-id="teacher-dashboard">
+                                    <img src="images/teacher-profile.png" alt="Profile" class="teacher-screenshot" data-id="teacher-profile">
+                                    <img src="images/teacher-marks.png" alt="Marks Entry" class="teacher-screenshot" data-id="teacher-marks">
+                                    <img src="images/teacher-application.png" alt="Applications" class="teacher-screenshot" data-id="teacher-application">
+                                    <img src="images/teacher-attendance.png" alt="Attendance" class="teacher-screenshot" data-id="teacher-attendance">
+                                    <img src="images/teacher-schedule.png" alt="Schedule" class="teacher-screenshot" data-id="teacher-schedule">
+                                    <img src="images/teacher-messages.png" alt="Messages" class="teacher-screenshot" data-id="teacher-messages">
+                                </div>
+                                <div class="phone-reflection"></div>
+                            </div>
+                        </div>
+                        <div class="teacher-showcase-text">
+                            <span class="section-badge">Teacher Portal</span>
+                            <h2 class="display-lg">Teacher <span class="gradient-text-lavender">Experience</span></h2>
+                            <p class="body-lg">Mobile-first interface built for speed. Every daily teaching task, one tap away.</p>
+                            <div class="teacher-tab-buttons" id="teacherTabs">
+                                <button class="tab-btn active" data-target="teacher-dashboard">Dashboard</button>
+                                <button class="tab-btn" data-target="teacher-profile">Profile</button>
+                                <button class="tab-btn" data-target="teacher-marks">Marks Entry</button>
+                                <button class="tab-btn" data-target="teacher-application">Applications</button>
+                                <button class="tab-btn" data-target="teacher-attendance">Attendance</button>
+                                <button class="tab-btn" data-target="teacher-schedule">Schedule</button>
+                                <button class="tab-btn" data-target="teacher-messages">Messages</button>
+                            </div>
+                            <div class="teacher-tab-descriptions">
+                                <p class="tab-desc active" data-for="teacher-dashboard">Quick stats — 4 classes today, 193 students, 89% attendance. Quick actions and today's schedule at a glance.</p>
+                                <p class="tab-desc" data-for="teacher-profile">Complete professional profile — experience, subjects, papers published, contact details, all in one view.</p>
+                                <p class="tab-desc" data-for="teacher-marks">Subject-wise marks entry with exam type selector. IA-1, IA-2, Mid, Practical. Grade distribution charts included.</p>
+                                <p class="tab-desc" data-for="teacher-application">10 application types — Leave, Equipment, Event, Budget, Travel, Training, Permission, Notice, Information, Other.</p>
+                                <p class="tab-desc" data-for="teacher-attendance">Mark students present, absent, or late with one tap. Class-wise attendance with real-time Supabase sync.</p>
+                                <p class="tab-desc" data-for="teacher-schedule">Today's complete timetable — subject, room, time, and batch. Weekly view with color-coded slots.</p>
+                                <p class="tab-desc" data-for="teacher-messages">Inbox with conversations from admin and departments. Real-time messaging with notification support.</p>
+                            </div>
+                            <div class="teacher-quick-stats">
+                                <div class="mini-stat" data-animate="stagger">
+                                    <span class="mini-stat-num" data-count="4">0</span>
+                                    <span class="mini-stat-label">Classes Today</span>
+                                </div>
+                                <div class="mini-stat" data-animate="stagger">
+                                    <span class="mini-stat-num" data-count="193">0</span>
+                                    <span class="mini-stat-label">Students</span>
+                                </div>
+                                <div class="mini-stat" data-animate="stagger">
+                                    <span class="mini-stat-num" data-count="89" data-suffix="%">0</span>
+                                    <span class="mini-stat-label">Attendance</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- SLIDE 9: STUDENT APP                       -->
+                <!-- ========================================== -->
+                <section class="slide slide-student" data-slide="9" data-transition="shatter-glass">
+                    <div class="slide-bg">
+                        <div class="gradient-mesh mesh-student"></div>
+                    </div>
+                    <div class="slide-content student-content">
+                        <div class="student-layout">
+                            <div class="student-text-side">
+                                <span class="section-badge">Coming Soon</span>
+                                <h2 class="display-lg">Student <span class="gradient-text-mint">App</span></h2>
+                                <p class="body-lg">The final piece of the ecosystem. Everything a student needs — classes, attendance, marks, fees, announcements — optimized for mobile screens.</p>
+                                <div class="student-feature-list">
+                                    <div class="student-feature" data-animate="stagger">
+                                        <div class="student-feature-icon">📅</div>
+                                        <div>
+                                            <h4>Smart Timetable</h4>
+                                            <p>Weekly schedule with teacher, room, and time details.</p>
+                                        </div>
+                                    </div>
+                                    <div class="student-feature" data-animate="stagger">
+                                        <div class="student-feature-icon">✅</div>
+                                        <div>
+                                            <h4>Attendance Tracker</h4>
+                                            <p>Subject-wise percentage with low-attendance warnings.</p>
+                                        </div>
+                                    </div>
+                                    <div class="student-feature" data-animate="stagger">
+                                        <div class="student-feature-icon">📊</div>
+                                        <div>
+                                            <h4>Results & Marks</h4>
+                                            <p>Internal marks, assignments, mid-sem — all in one view.</p>
+                                        </div>
+                                    </div>
+                                    <div class="student-feature" data-animate="stagger">
+                                        <div class="student-feature-icon">💰</div>
+                                        <div>
+                                            <h4>Fee Management</h4>
+                                            <p>Payment status, due dates, receipt downloads.</p>
+                                        </div>
+                                    </div>
+                                    <div class="student-feature" data-animate="stagger">
+                                        <div class="student-feature-icon">📢</div>
+                                        <div>
+                                            <h4>Announcements</h4>
+                                            <p>College notices, department updates, real-time alerts.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="student-wireframe-side">
+                                <div class="wireframe-container">
+                                    <div class="wireframe-phone">
+                                        <svg class="wireframe-svg" viewBox="0 0 320 600">
+                                            <rect x="10" y="10" width="300" height="580" rx="40" ry="40"/>
+                                            <rect x="120" y="20" width="80" height="20" rx="10" ry="10"/>
+                                            <line x1="30" y1="80" x2="290" y2="80"/>
+                                            <rect x="30" y="100" width="120" height="80" rx="12" ry="12"/>
+                                            <rect x="170" y="100" width="120" height="80" rx="12" ry="12"/>
+                                            <rect x="30" y="200" width="260" height="60" rx="12" ry="12"/>
+                                            <rect x="30" y="280" width="260" height="60" rx="12" ry="12"/>
+                                            <rect x="30" y="360" width="260" height="60" rx="12" ry="12"/>
+                                            <rect x="30" y="440" width="260" height="60" rx="12" ry="12"/>
+                                            <line x1="30" y1="530" x2="290" y2="530"/>
+                                            <circle cx="80" cy="560" r="15"/>
+                                            <circle cx="160" cy="560" r="15"/>
+                                            <circle cx="240" cy="560" r="15"/>
+                                        </svg>
+                                        <span class="wireframe-icon">🎓</span>
+                                        <span class="wireframe-text">Coming Soon</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- SLIDE 10: TECH STACK                       -->
+                <!-- ========================================== -->
+                <section class="slide slide-tech" data-slide="10" data-transition="liquid-wipe">
+                    <div class="slide-bg">
+                        <div class="gradient-mesh mesh-vision-1"></div>
+                    </div>
+                    <div class="slide-content tech-content">
+                        <h2 class="display-lg">Built With <span class="gradient-text-cyan">Modern Tech</span></h2>
+                        <p class="body-lg tech-subtitle">Every technology chosen for speed, scalability, and developer experience.</p>
+                        <div class="tech-grid">
+                            <div class="tech-orb" data-animate="stagger">
+                                <div class="tech-orb-icon">⚛️</div>
+                                <div class="tech-orb-name">Next.js</div>
+                                <div class="tech-orb-role">Frontend Framework</div>
+                                <div class="tech-orb-desc">Server-side rendering, API routes, and blazing fast page loads.</div>
+                            </div>
+                            <div class="tech-orb" data-animate="stagger">
+                                <div class="tech-orb-icon">🎨</div>
+                                <div class="tech-orb-name">Tailwind CSS</div>
+                                <div class="tech-orb-role">Styling</div>
+                                <div class="tech-orb-desc">Utility-first CSS for rapid, consistent, responsive UI development.</div>
+                            </div>
+                            <div class="tech-orb" data-animate="stagger">
+                                <div class="tech-orb-icon">⚡</div>
+                                <div class="tech-orb-name">Supabase</div>
+                                <div class="tech-orb-role">Backend & Database</div>
+                                <div class="tech-orb-desc">PostgreSQL, Auth, Realtime subscriptions, and Row Level Security.</div>
+                            </div>
+                            <div class="tech-orb" data-animate="stagger">
+                                <div class="tech-orb-icon">🔺</div>
+                                <div class="tech-orb-name">React</div>
+                                <div class="tech-orb-role">UI Library</div>
+                                <div class="tech-orb-desc">Component-based architecture for reusable, maintainable interfaces.</div>
+                            </div>
+                        </div>
+                        <div class="tech-why">
+                            <div class="tech-why-card" data-animate="stagger">
+                                <h4>Why Not Native Apps?</h4>
+                                <p>One responsive web platform means one codebase, zero app store friction, instant updates, and it works on any device with a browser.</p>
+                            </div>
+                            <div class="tech-why-card" data-animate="stagger">
+                                <h4>Why Supabase?</h4>
+                                <p>Open source, PostgreSQL-powered, built-in auth, realtime subscriptions, and generous free tier. Zero infrastructure cost to start.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- SLIDE 11: WHAT MAKES US DIFFERENT          -->
+                <!-- ========================================== -->
+                <section class="slide slide-differentiator" data-slide="11" data-transition="morph">
+                    <div class="slide-bg">
+                        <div class="gradient-mesh mesh-progress-1"></div>
+                        <div class="gradient-mesh mesh-progress-2"></div>
+                    </div>
+                    <div class="slide-content diff-content">
+                        <h2 class="display-lg">PravGuru vs <span class="gradient-text-amber">Manual Process</span></h2>
+                        <p class="body-lg diff-subtitle">A side-by-side look at what changes when you go digital.</p>
+                        <div class="diff-table">
+                            <div class="diff-header">
+                                <div class="diff-col-label"></div>
+                                <div class="diff-col-manual">Manual Process</div>
+                                <div class="diff-col-pravguru">PravGuru</div>
+                            </div>
+                            <div class="diff-row" data-animate="stagger">
+                                <div class="diff-col-label">Attendance</div>
+                                <div class="diff-col-manual"><span class="diff-bad">Paper registers, 30+ min per class</span></div>
+                                <div class="diff-col-pravguru"><span class="diff-good">Digital tap, 2 min per class</span></div>
+                            </div>
+                            <div class="diff-row" data-animate="stagger">
+                                <div class="diff-col-label">Leave Application</div>
+                                <div class="diff-col-manual"><span class="diff-bad">Physical form, 3-day processing</span></div>
+                                <div class="diff-col-pravguru"><span class="diff-good">Online form, instant notification</span></div>
+                            </div>
+                            <div class="diff-row" data-animate="stagger">
+                                <div class="diff-col-label">Grade Records</div>
+                                <div class="diff-col-manual"><span class="diff-bad">Handwritten ledgers, error-prone</span></div>
+                                <div class="diff-col-pravguru"><span class="diff-good">Digital entry with validation</span></div>
+                            </div>
+                            <div class="diff-row" data-animate="stagger">
+                                <div class="diff-col-label">Fee Tracking</div>
+                                <div class="diff-col-manual"><span class="diff-bad">Receipt books, manual reconciliation</span></div>
+                                <div class="diff-col-pravguru"><span class="diff-good">Auto-tracked with payment history</span></div>
+                            </div>
+                            <div class="diff-row" data-animate="stagger">
+                                <div class="diff-col-label">Communication</div>
+                                <div class="diff-col-manual"><span class="diff-bad">Notice boards, phone calls</span></div>
+                                <div class="diff-col-pravguru"><span class="diff-good">In-app announcements & messages</span></div>
+                            </div>
+                            <div class="diff-row" data-animate="stagger">
+                                <div class="diff-col-label">Reports</div>
+                                <div class="diff-col-manual"><span class="diff-bad">Days to compile manually</span></div>
+                                <div class="diff-col-pravguru"><span class="diff-good">Real-time dashboard, instant</span></div>
+                            </div>
+                            <div class="diff-row" data-animate="stagger">
+                                <div class="diff-col-label">Scalability</div>
+                                <div class="diff-col-manual"><span class="diff-bad">Double the staff, double the paper</span></div>
+                                <div class="diff-col-pravguru"><span class="diff-good">Same system, any number of students</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- SLIDE 12: CURRENT PROGRESS                 -->
+                <!-- ========================================== -->
+                <section class="slide slide-progress" data-slide="12" data-transition="timeline-draw">
+                    <div class="slide-bg">
+                        <div class="gradient-mesh mesh-progress-1"></div>
+                        <div class="gradient-mesh mesh-progress-2"></div>
+                    </div>
+                    <div class="slide-content progress-content">
+                        <div class="progress-header">
+                            <h2 class="display-lg">Current <span class="gradient-text">Progress</span></h2>
+                            <p class="body-lg">Honest status. What's built. What's next.</p>
+                        </div>
+                        <div class="progress-grid">
+                            <!-- Built -->
+                            <div class="progress-section built">
+                                <h3 class="progress-section-title">
+                                    <span class="progress-icon-check">✓</span> Built & Live
+                                </h3>
+                                <div class="progress-item" data-animate="stagger">
+                                    <div class="progress-check">✓</div>
+                                    <span>Admin Dashboard — Real-time college stats from Supabase</span>
+                                </div>
+                                <div class="progress-item" data-animate="stagger">
+                                    <div class="progress-check">✓</div>
+                                    <span>Teachers CRUD — 40+ fields, full profile, search & filters</span>
+                                </div>
+                                <div class="progress-item" data-animate="stagger">
+                                    <div class="progress-check">✓</div>
+                                    <span>Class Ascribe — Semester 1-8, subject slots, teacher assignment</span>
+                                </div>
+                                <div class="progress-item" data-animate="stagger">
+                                    <div class="progress-check">✓</div>
+                                    <span>Inbox — Messages, Announcements, Applications with approval</span>
+                                </div>
+                                <div class="progress-item" data-animate="stagger">
+                                    <div class="progress-check">✓</div>
+                                    <span>Auth — Role-based login, college scoping, secure sessions</span>
+                                </div>
+                            </div>
+                            <!-- In Progress -->
+                            <div class="progress-section building">
+                                <h3 class="progress-section-title">
+                                    <span class="progress-icon-wip">◎</span> In Progress
+                                </h3>
+                                <div class="progress-item" data-animate="stagger">
+                                    <div class="progress-check">◎</div>
+                                    <span>Teacher Portal — Connecting real Supabase data to UI</span>
+                                </div>
+                                <div class="progress-item" data-animate="stagger">
+                                    <div class="progress-check">◎</div>
+                                    <span>Student Module — Detail page, fees view, attendance tracking</span>
+                                </div>
+                                <div class="progress-item" data-animate="stagger">
+                                    <div class="progress-check">◎</div>
+                                    <span>Timetable Generator — Auto conflict-free scheduling</span>
+                                </div>
+                                <div class="progress-item" data-animate="stagger">
+                                    <div class="progress-check">◎</div>
+                                    <span>Fees Management — Structure, tracking, receipt generation</span>
+                                </div>
+                                <div class="progress-item" data-animate="stagger">
+                                    <div class="progress-check">◎</div>
+                                    <span>Student Portal — Full responsive web interface</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Overall Progress Bar -->
+                        <div class="overall-progress">
+                            <div class="overall-progress-label">
+                                <span>Overall Completion</span>
+                                <span class="overall-progress-percent">45%</span>
+                            </div>
+                            <div class="overall-progress-bar">
+                                <div class="overall-progress-fill" data-fill="45"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PART 3 CONTINUES BELOW -->
+
+                                <!-- ========================================== -->
+                <!-- SLIDE 13: ROADMAP                          -->
+                <!-- ========================================== -->
+                <section class="slide slide-roadmap" data-slide="13" data-transition="timeline-draw">
+                    <div class="slide-bg">
+                        <div class="gradient-mesh mesh-closing-2"></div>
+                    </div>
+                    <div class="slide-content roadmap-content">
+                        <h2 class="display-lg">Product <span class="gradient-text">Roadmap</span></h2>
+                        <p class="body-lg roadmap-subtitle">From foundation to full-scale deployment.</p>
+                        <div class="roadmap-timeline">
+                            <div class="roadmap-line"></div>
+                            <div class="roadmap-node" data-animate="stagger">
+                                <div class="roadmap-orb completed">
+                                    <span>🏗️</span>
+                                </div>
+                                <h4 class="roadmap-title">Phase 1</h4>
+                                <p class="roadmap-phase-name">Foundation</p>
+                                <p class="roadmap-desc">Auth system, database schema, Supabase setup, college scoping</p>
+                                <span class="roadmap-status done">✓ Complete</span>
+                            </div>
+                            <div class="roadmap-node" data-animate="stagger">
+                                <div class="roadmap-orb completed">
+                                    <span>⚙️</span>
+                                </div>
+                                <h4 class="roadmap-title">Phase 2</h4>
+                                <p class="roadmap-phase-name">Admin Core</p>
+                                <p class="roadmap-desc">Teachers CRUD, Class Ascribe, Inbox — messages, announcements, applications</p>
+                                <span class="roadmap-status done">✓ Complete</span>
+                            </div>
+                            <div class="roadmap-node" data-animate="stagger">
+                                <div class="roadmap-orb active">
+                                    <span>📱</span>
+                                </div>
+                                <h4 class="roadmap-title">Phase 3</h4>
+                                <p class="roadmap-phase-name">Teacher Portal</p>
+                                <p class="roadmap-desc">Real data integration, attendance flow, marks entry, schedule sync</p>
+                                <span class="roadmap-status wip">◎ In Progress</span>
+                            </div>
+                            <div class="roadmap-node" data-animate="stagger">
+                                <div class="roadmap-orb">
+                                    <span>🎓</span>
+                                </div>
+                                <h4 class="roadmap-title">Phase 4</h4>
+                                <p class="roadmap-phase-name">Student Portal</p>
+                                <p class="roadmap-desc">Full student interface — attendance, marks, fees, announcements</p>
+                                <span class="roadmap-status planned">○ Planned</span>
+                            </div>
+                            <div class="roadmap-node" data-animate="stagger">
+                                <div class="roadmap-orb">
+                                    <span>🚀</span>
+                                </div>
+                                <h4 class="roadmap-title">Phase 5</h4>
+                                <p class="roadmap-phase-name">Scale</p>
+                                <p class="roadmap-desc">Multi-college deployment, analytics, production optimization</p>
+                                <span class="roadmap-status planned">○ Planned</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- SLIDE 14: THE IMPACT                       -->
+                <!-- ========================================== -->
+                <section class="slide slide-impact" data-slide="14" data-transition="counter-blast">
+                    <div class="slide-bg">
+                        <div class="gradient-mesh mesh-vision-1"></div>
+                        <div class="gradient-mesh mesh-vision-2"></div>
+                    </div>
+                    <div class="slide-content impact-content">
+                        <h2 class="display-lg">The <span class="gradient-text-cyan">Impact</span></h2>
+                        <p class="body-lg impact-subtitle">What PravGuru delivers from day one.</p>
+                        <div class="impact-grid">
+                            <div class="impact-card" data-animate="stagger">
+                                <div class="impact-number" data-count="500" data-suffix="+">0</div>
+                                <div class="impact-unit">hours / year</div>
+                                <div class="impact-label">Saved on manual attendance per college</div>
+                                <div class="impact-icon">⏱️</div>
+                            </div>
+                            <div class="impact-card" data-animate="stagger">
+                                <div class="impact-number" data-count="90" data-suffix="%">0</div>
+                                <div class="impact-unit">faster</div>
+                                <div class="impact-label">Leave application processing — from 3 days to minutes</div>
+                                <div class="impact-icon">⚡</div>
+                            </div>
+                            <div class="impact-card" data-animate="stagger">
+                                <div class="impact-number" data-count="100" data-suffix="%">0</div>
+                                <div class="impact-unit">real-time</div>
+                                <div class="impact-label">Attendance & grade visibility for all stakeholders</div>
+                                <div class="impact-icon">👁️</div>
+                            </div>
+                            <div class="impact-card" data-animate="stagger">
+                                <div class="impact-number" data-count="0" data-suffix="">₹0</div>
+                                <div class="impact-unit">infrastructure</div>
+                                <div class="impact-label">Zero cost to start — Supabase free tier handles everything</div>
+                                <div class="impact-icon">💰</div>
+                            </div>
+                        </div>
+                        <div class="impact-bottom-text">
+                            <p class="body-lg">"Save time. Eliminate errors. Empower every role."</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- SLIDE 15: MULTI-COLLEGE SCALE              -->
+                <!-- ========================================== -->
+                <section class="slide slide-scale" data-slide="15" data-transition="galaxy-expand">
+                    <div class="slide-bg">
+                        <div class="gradient-mesh mesh-closing-1"></div>
+                    </div>
+                    <div class="slide-content scale-content">
+                        <h2 class="display-lg">Built to <span class="gradient-text-lavender">Scale</span></h2>
+                        <p class="body-lg scale-subtitle">One system. Infinite colleges. Isolated data. Shared infrastructure.</p>
+                        <div class="scale-visual">
+                            <div class="scale-hub">
+                                <div class="scale-hub-core">
+                                    <span>⚡</span>
+                                </div>
+                                <div class="scale-hub-label">PravGuru Platform</div>
+                                <div class="scale-ring ring-1"></div>
+                                <div class="scale-ring ring-2"></div>
+                            </div>
+                            <div class="scale-nodes">
+                                <div class="scale-node" data-animate="stagger" style="--delay: 0s; --angle: 0deg;">
+                                    <div class="scale-node-inner">
+                                        <span>🏫</span>
+                                        <span class="scale-node-name">College A</span>
+                                    </div>
+                                </div>
+                                <div class="scale-node" data-animate="stagger" style="--delay: 0.1s; --angle: 60deg;">
+                                    <div class="scale-node-inner">
+                                        <span>🏫</span>
+                                        <span class="scale-node-name">College B</span>
+                                    </div>
+                                </div>
+                                <div class="scale-node" data-animate="stagger" style="--delay: 0.2s; --angle: 120deg;">
+                                    <div class="scale-node-inner">
+                                        <span>🏫</span>
+                                        <span class="scale-node-name">College C</span>
+                                    </div>
+                                </div>
+                                <div class="scale-node" data-animate="stagger" style="--delay: 0.3s; --angle: 180deg;">
+                                    <div class="scale-node-inner">
+                                        <span>🏫</span>
+                                        <span class="scale-node-name">College D</span>
+                                    </div>
+                                </div>
+                                <div class="scale-node" data-animate="stagger" style="--delay: 0.4s; --angle: 240deg;">
+                                    <div class="scale-node-inner">
+                                        <span>🏫</span>
+                                        <span class="scale-node-name">College E</span>
+                                    </div>
+                                </div>
+                                <div class="scale-node" data-animate="stagger" style="--delay: 0.5s; --angle: 300deg;">
+                                    <div class="scale-node-inner">
+                                        <span>🏫</span>
+                                        <span class="scale-node-name">College N</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="scale-features">
+                            <div class="scale-feature" data-animate="stagger">
+                                <span class="scale-feature-icon">🔒</span>
+                                <span>Row Level Security — each college sees only their data</span>
+                            </div>
+                            <div class="scale-feature" data-animate="stagger">
+                                <span class="scale-feature-icon">🌐</span>
+                                <span>Shared infrastructure — one deployment serves all</span>
+                            </div>
+                            <div class="scale-feature" data-animate="stagger">
+                                <span class="scale-feature-icon">📈</span>
+                                <span>Zero marginal cost — add colleges without adding servers</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- SLIDE 16: TESTIMONIAL / QUOTE              -->
+                <!-- ========================================== -->
+                <section class="slide slide-quote" data-slide="16" data-transition="particle-dissolve">
+                    <div class="slide-bg">
+                        <div class="gradient-mesh mesh-closing-2"></div>
+                        <div class="gradient-mesh mesh-closing-3"></div>
+                    </div>
+                    <div class="slide-content quote-content">
+                        <div class="quote-mark">"</div>
+                        <blockquote class="big-quote" id="bigQuote">
+                            Technology will never replace great teachers. But technology in the hands of great teachers can be transformational.
+                        </blockquote>
+                        <cite class="quote-author">— George Couros</cite>
+                        <div class="quote-divider"></div>
+                        <p class="quote-bridge">PravGuru puts that technology in every hand — admin, teacher, and student.</p>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- SLIDE 17: LOGIN TEASER                     -->
+                <!-- ========================================== -->
+                <section class="slide slide-login-teaser" data-slide="17" data-transition="glitch-slash">
+                    <div class="slide-bg">
+                        <div class="gradient-mesh mesh-login"></div>
+                    </div>
+                    <div class="slide-content login-teaser-content">
+                        <div class="login-teaser-text">
+                            <span class="section-badge">A Glimpse</span>
+                            <h2 class="display-lg">The <span class="gradient-text-cyan">Experience</span></h2>
+                            <p class="body-lg">Dark-themed. Role-based. Built for focus. One login — three tailored experiences.</p>
+                            <div class="login-teaser-features">
+                                <div class="login-teaser-feat" data-animate="stagger">
+                                    <span class="lte-icon">🔐</span>
+                                    <span>Secure authentication via Supabase</span>
+                                </div>
+                                <div class="login-teaser-feat" data-animate="stagger">
+                                    <span class="lte-icon">👤</span>
+                                    <span>Admin / Teacher / Student toggle</span>
+                                </div>
+                                <div class="login-teaser-feat" data-animate="stagger">
+                                    <span class="lte-icon">🏫</span>
+                                    <span>College-scoped access control</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="login-teaser-frame">
+                            <div class="screenshot-frame login-browser-frame" data-tilt>
+                                <div class="frame-chrome">
+                                    <div class="frame-dot red"></div>
+                                    <div class="frame-dot yellow"></div>
+                                    <div class="frame-dot green"></div>
+                                    <span class="frame-url">pravguru.app/login</span>
+                                </div>
+                                <div class="frame-body">
+                                    <img src="images/login.png" alt="PravGuru Login" class="screenshot-img">
+                                </div>
+                                <div class="frame-reflection"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- SLIDE 18: CLOSING                          -->
+                <!-- ========================================== -->
+                <section class="slide slide-closing" data-slide="18" data-transition="particle-dissolve">
+                    <div class="slide-bg">
+                        <div class="gradient-mesh mesh-closing-1"></div>
+                        <div class="gradient-mesh mesh-closing-2"></div>
+                        <div class="gradient-mesh mesh-closing-3"></div>
+                    </div>
+                    <div class="slide-content closing-content">
+                        <div class="closing-logo-wrap" data-parallax="0.08">
+                            <img src="images/logo.png" alt="PravGuru" class="closing-logo">
+                            <div class="closing-logo-aura"></div>
+                        </div>
+                        <h2 class="display-xl closing-title">
+                            <span class="closing-wave">P</span><span class="closing-wave">r</span><span class="closing-wave">a</span><span class="closing-wave">v</span><span class="closing-wave">G</span><span class="closing-wave">u</span><span class="closing-wave">r</span><span class="closing-wave">u</span>
+                        </h2>
+                        <p class="closing-subtitle">The future of education management is here.<br>One platform. Every role. Zero chaos.</p>
+                        <div class="closing-links">
+                            <a href="#" class="closing-link primary" id="closingCta">
+                                <span>Get Started</span>
+                                <div class="cta-shimmer"></div>
+                            </a>
+<a href="https://pravguru-web.vercel.app/" target="_blank" class="closing-link secondary">
+    <span>View Prototype</span>
+</a>
+
+                        </div>
+                        <p class="closing-tagline">Built with Next.js, Tailwind CSS & Supabase</p>
+                    </div>
+                </section>
+
+            </div><!-- /.slide-inner -->
+        </div><!-- /.slide-canvas -->
+    </div><!-- /.presentation-wrapper -->
+
+    <!-- ============================================ -->
+    <!-- NAVIGATION UI                               -->
+    <!-- ============================================ -->
+
+    <!-- Slide Counter -->
+    <div class="slide-counter" id="slideCounter">
+        <span id="currentSlide">01</span> / <span id="totalSlides">18</span>
+    </div>
+
+    <!-- Navigation Dots -->
+    <nav class="nav-dots" id="navDots">
+        <div class="nav-dot active" data-slide="1"></div>
+        <div class="nav-dot" data-slide="2"></div>
+        <div class="nav-dot" data-slide="3"></div>
+        <div class="nav-dot" data-slide="4"></div>
+        <div class="nav-dot" data-slide="5"></div>
+        <div class="nav-dot" data-slide="6"></div>
+        <div class="nav-dot" data-slide="7"></div>
+        <div class="nav-dot" data-slide="8"></div>
+        <div class="nav-dot" data-slide="9"></div>
+        <div class="nav-dot" data-slide="10"></div>
+        <div class="nav-dot" data-slide="11"></div>
+        <div class="nav-dot" data-slide="12"></div>
+        <div class="nav-dot" data-slide="13"></div>
+        <div class="nav-dot" data-slide="14"></div>
+        <div class="nav-dot" data-slide="15"></div>
+        <div class="nav-dot" data-slide="16"></div>
+        <div class="nav-dot" data-slide="17"></div>
+        <div class="nav-dot" data-slide="18"></div>
+    </nav>
+
+    <!-- Navigation Hint -->
+    <p class="nav-hint" id="navHint">Scroll or use arrow keys to navigate</p>
+
+    <!-- Arrow Navigation -->
+    <div class="arrow-nav prev hidden" id="arrowPrev">&#8592;</div>
+    <div class="arrow-nav next" id="arrowNext">&#8594;</div>
+
+    <!-- ============================================ -->
+    <!-- EASTER EGG                                  -->
+    <!-- ============================================ -->
+    <div class="easter-egg" id="easterEgg" title="?"></div>
+
+    <!-- ============================================ -->
+    <!-- CONFETTI CANVAS                             -->
+    <!-- ============================================ -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- ============================================ -->
+    <!-- TOAST NOTIFICATION                          -->
+    <!-- ============================================ -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ============================================ -->
+    <!-- JAVASCRIPT                                  -->
+    <!-- ============================================ -->
+    <script src="js/three-bg.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/transitions.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
